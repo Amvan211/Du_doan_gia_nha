@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hệ thống tìm & dự đoán giá nhà</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+<section class="card">
+<h1>🏠 Hệ thống nhà ở thông minh</h1>
+<p class="sub">Tìm căn nhà phù hợp từ dataset và dự đoán giá nhà.</p>
+
+<div class="tabs">
+<button id="searchTab" class="active" onclick="showTab('search')">Tìm căn nhà</button>
+<button id="predictTab" onclick="showTab('predict')">Dự đoán giá</button>
+</div>
+
+<section id="searchPanel">
+<h2>Tiêu chí tìm kiếm</h2>
+<div class="grid">
+<label>Giá thấp nhất (tỷ)<input id="min_price" type="number" step="0.1"></label>
+<label>Giá cao nhất (tỷ)<input id="max_price" type="number" step="0.1"></label>
+<label>Diện tích tối thiểu (m²)<input id="min_area" type="number"></label>
+<label>Diện tích tối đa (m²)<input id="max_area" type="number"></label>
+<label>Phòng ngủ tối thiểu<input id="min_bedrooms" type="number"></label>
+<label>Phòng tắm tối thiểu<input id="min_bathrooms" type="number"></label>
+<label>Số tầng tối thiểu<input id="min_floors" type="number"></label>
+<label>Khu vực / địa chỉ
+    <input id="location" list="locationList" placeholder="VD: Hà Nội" autocomplete="off">
+    <datalist id="locationList"></datalist>
+</label>
+<label>Hướng nhà<input id="house_direction" placeholder="VD: Đông"></label>
+<label>Pháp lý<input id="legal_status" placeholder="VD: Sổ đỏ"></label>
+</div>
+<button onclick="searchHouses()">🔎 TÌM CĂN NHÀ PHÙ HỢP</button>
+<div id="searchStatus"></div>
+<div id="houses" class="house-list"></div>
+</section>
+
+<section id="predictPanel" class="hidden">
+<h2>Dự đoán giá cho một căn nhà</h2>
+<div class="grid">
+<label>Area (m²)<input id="Area" type="number" value="80"></label>
+<label>Frontage (m)<input id="Frontage" type="number" value="5"></label>
+<label>Access Road (m)<input id="Access Road" type="number" value="6"></label>
+<label>Floors<input id="Floors" type="number" value="3"></label>
+<label>Bedrooms<input id="Bedrooms" type="number" value="4"></label>
+<label>Bathrooms<input id="Bathrooms" type="number" value="3"></label>
+<label>House Direction<input id="House Direction" value="Đông"></label>
+<label>Balcony Direction<input id="Balcony Direction" value="Đông"></label>
+<label>Legal Status<input id="Legal Status" value="Sổ đỏ"></label>
+<label>Furniture State<input id="Furniture State" value="Đầy đủ"></label>
+</div>
+<button onclick="predict()">DỰ ĐOÁN GIÁ</button>
+<div id="predictStatus"></div><div id="result"></div>
+</section>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

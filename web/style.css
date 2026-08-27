@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;color:#17202a}
+.container{max-width:1050px;margin:30px auto;padding:0 15px}
+.card{background:white;padding:30px;border-radius:18px;box-shadow:0 8px 30px #0001}
+h1{margin-bottom:5px}.sub{color:#667085}
+.tabs{display:flex;gap:10px;margin:25px 0}
+.tabs button{width:auto;background:#e8eef7;color:#17202a;padding:11px 18px}
+.tabs button.active{background:#2563eb;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+label{font-weight:bold}input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #ccd2da;border-radius:8px}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+#searchStatus,#predictStatus{margin-top:15px}
+.house-list{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+.house{border:1px solid #e1e5ea;border-radius:12px;padding:18px;background:#fafcff}
+.house h3{margin:0 0 8px;color:#1d4ed8}.price{font-size:24px;font-weight:800}
+.meta{color:#475467;line-height:1.7}.empty{padding:20px;background:#f8fafc;border-radius:10px}
+#result{margin-top:15px;padding:20px;background:#eef6ff;border-radius:10px;font-size:25px;font-weight:bold}
+.hidden{display:none}
+@media(max-width:700px){.grid,.house-list{grid-template-columns:1fr}}
